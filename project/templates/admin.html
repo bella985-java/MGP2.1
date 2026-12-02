@@ -1,0 +1,26 @@
+<!-- STAND-IN page by Person B. Person C: restyle freely. -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>TaskVault - Admin</title></head>
+<body>
+  <h1>Admin</h1>
+  <p><a href="/tasks">My tasks</a></p>
+
+  <h2>All users</h2>
+  <table border="1">
+    <tr><th>ID</th><th>Username</th><th>Role</th></tr>
+    {% for u in users %}<tr><td>{{ u["id"] }}</td><td>{{ u["username"] }}</td><td>{{ u["role"] }}</td></tr>{% endfor %}
+  </table>
+
+  <h2>All tasks</h2>
+  <table border="1">
+    <tr><th>ID</th><th>Title</th><th>Owner</th><th></th></tr>
+    {% for t in tasks %}
+    <tr>
+      <td>{{ t["id"] }}</td><td>{{ t["title"] }}</td><td>{{ t["owner"] }}</td>
+      <td><form method="post" action="/tasks/{{ t['id'] }}/delete"><button>Delete</button></form></td>
+    </tr>
+    {% else %}<tr><td colspan="4">No tasks.</td></tr>{% endfor %}
+  </table>
+</body>
+</html>
