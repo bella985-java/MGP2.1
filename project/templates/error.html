@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}TaskVault - {{ code }}{% endblock %}
+{% block content %}
+<div class="card narrow center">
+  <p class="code">{{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  {% if code == 401 %}<a class="btn" href="/login">Go to login</a>
+  {% else %}<a class="btn" href="/tasks">Back to my tasks</a>{% endif %}
+</div>
+{% endblock %}
