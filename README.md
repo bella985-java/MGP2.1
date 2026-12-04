@@ -57,7 +57,7 @@
     * **R2**: Set a fake sid cookie and then log in again, it should get replaced. 
     * **R3**: Log out and reuse the old sid, you should get a **401 Error**. 
     * **R4**: Stay idle for over 15 minutes, you should get a **401 Error** again.
-    * **R5**: While logged in as `user1`, open `user2`'s task (which can be found in */tasks/<id>*). Since you don't have those privileges, you should receive a **403 Error**.
+    * **R5**: While logged in as `user1`, open `user2`'s task (one of which should be found in */tasks/(4,5 or 6)*). Since you don't have those privileges, you should receive a **403 Error**.
     * **R6**: While logged in as `user1`, open `/admin`, since you don't have those privileges, you should get a **403 Error**. 
     * **R7**: The passwords are stored as hashes in taskvault.db
     * **R8**: In DevTools, the sid cookie should appear as HttpOnly and SameSite=Lax.

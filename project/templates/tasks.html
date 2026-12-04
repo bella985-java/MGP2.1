@@ -1,31 +1,27 @@
-<!-- STAND-IN page by Person B. Person C: restyle freely, keep the form field names and URLs. -->
-<!doctype html>
-<html>
-<head><meta charset="utf-8"><title>TaskVault - My Tasks</title></head>
-<body>
+{% extends "base.html" %}
+{% block title %}TaskVault - My Tasks{% endblock %}
+{% block content %}
+<div class="card">
   <h1>My Tasks</h1>
-  <p>Logged in as {{ user["username"] }} ({{ user["role"] }})
-    {% if user["role"] == "admin" %}| <a href="/admin">Admin page</a>{% endif %}</p>
-  <form method="post" action="/logout"><button>Log out</button></form>
-
-  <ul>
+  <ul class="task-list">
   {% for t in tasks %}
     <li>
       <a href="/tasks/{{ t['id'] }}">{{ t["title"] }}</a>
-      <form method="post" action="/tasks/{{ t['id'] }}/delete" style="display:inline">
-        <button>Delete</button>
+      <form class="inline" method="post" action="/tasks/{{ t['id'] }}/delete">
+        <button class="danger" type="submit">Delete</button>
       </form>
     </li>
   {% else %}
-    <li>No tasks yet.</li>
+    <li class="empty">No tasks yet.</li>
   {% endfor %}
   </ul>
-
+</div>
+<div class="card">
   <h2>New task</h2>
   <form method="post" action="/tasks">
-    <label>Title <input name="title" maxlength="200" required></label><br>
-    <label>Details <textarea name="body" maxlength="5000"></textarea></label><br>
+    <label>Title <input name="title" maxlength="200" required></label>
+    <label>Details <textarea name="body" maxlength="5000"></textarea></label>
     <button type="submit">Add task</button>
   </form>
-</body>
-</html>
+</div>
+{% endblock %}

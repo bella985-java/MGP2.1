@@ -1,11 +1,14 @@
-<!-- STAND-IN page by Person B. Person C: restyle freely. -->
-<!doctype html>
-<html>
-<head><meta charset="utf-8"><title>TaskVault - Task</title></head>
-<body>
+{% extends "base.html" %}
+{% block title %}TaskVault - {{ task["title"] }}{% endblock %}
+{% block content %}
+<div class="card">
   <h1>{{ task["title"] }}</h1>
-  <p>{{ task["body"] }}</p>
-  <form method="post" action="/tasks/{{ task['id'] }}/delete"><button>Delete this task</button></form>
-  <p><a href="/tasks">Back to my tasks</a></p>
-</body>
-</html>
+  <p class="task-body">{{ task["body"] or "(no details)" }}</p>
+  <div class="actions">
+    <a class="btn" href="/tasks">Back to my tasks</a>
+    <form class="inline" method="post" action="/tasks/{{ task['id'] }}/delete">
+      <button class="danger" type="submit">Delete this task</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
